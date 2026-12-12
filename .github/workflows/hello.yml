@@ -5,6 +5,7 @@ on:
   workflow_dispatch: 
 #jobs
 #should be inside the workflow
+#job tells what the workflow should do
 jobs:
   say-hello:
     runs-on: ubuntu-latest
