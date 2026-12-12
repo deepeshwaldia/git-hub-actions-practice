@@ -3,7 +3,7 @@ on:
   workflow_dispatch: 
 jobs:
   code:
-    runs-on: ubuntu-latests
+    runs-on: ubuntu-latest
     steps:
       - name: clone the code
         run: echo"cloning the code"
