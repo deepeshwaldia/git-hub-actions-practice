@@ -8,7 +8,9 @@ on:
 #job tells what the workflow should do
 jobs:
   say-hello:
+  #creates an epharmanl container with ubuntu running(epharmal is something that only last for some time)
     runs-on: ubuntu-latest
+    # ubuntu will run the steps once then it will be deleted
     steps:
       - name: say hello to everyone
         run: echo "hello dosto"
