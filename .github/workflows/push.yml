@@ -4,7 +4,15 @@ on:
   push:
     branches: [main]
 jobs:
+  code-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+      - name: 
+        
   build-and-push:
+  needs: [code-lint]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
