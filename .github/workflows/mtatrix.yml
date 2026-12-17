@@ -6,11 +6,11 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        py: [
+        py: ['3.14','3.13',3.12']
     steps:
       - name: Setup Go
         uses: actions/setup-go@v6
-        with:
+        with: python-version: {{ matrix.py }}
           
       - name: install python formator
         run: pip install ruff
