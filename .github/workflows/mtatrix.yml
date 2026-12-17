@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        py: ['3.14','3.13',3.12']
+        py: ['3.14','3.13']
     steps:
       - name: Setup Go
         uses: actions/setup-python@v4
