@@ -1,0 +1,22 @@
+on:
+  workflow_dispatch:
+
+jobs:
+  code-format:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        py: [
+    steps:
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          
+      - name: install python formator
+        run: pip install ruff
+        
+
+      - name: checking withfuff
+        run: ruff check .
+        
+  
