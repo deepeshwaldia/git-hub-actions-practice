@@ -3,10 +3,23 @@ name: code qualiy test
 on:
   workflow_call: 
 jobs:
-  runs-on: ubuntu:latest
-  steps:
-    -  name: code checkout
-       uses: actions/checkout@v7
+  code:
+    runs-on: ubuntu-latest
+    #this step will automaticlly clone the code of the current branch into the runner
+    steps:
+      - name: Checkout/clone the code
+        uses: actions/checkout@v7
+        #this step will install python
+      - name: set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+        
+      
+      - name: Install Linter
+        run: pip install ruff
+      - name: check the files for linting
+        run: ruff check . 
        
 
  
