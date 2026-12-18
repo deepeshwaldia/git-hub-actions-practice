@@ -1,0 +1,7 @@
+name: devsecops ci
+on:
+  push:
+    branches: [main]
+jobs:
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
