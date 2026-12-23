@@ -1,0 +1,10 @@
+FROM dhi.io/python:3.13-dev AS builder
+COPY requirements.txt .
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+
+FROM dhi.io/python:3.13
+ENV PATH="/opt/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY --from=builder /opt/venv /opt/venv
+COPY src/ /srv/app/
+USER nonroot
+ENTRYPOINT ["python", "/srv/app/main.py"]
