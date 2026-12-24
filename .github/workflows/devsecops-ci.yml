@@ -10,3 +10,6 @@ jobs:
   dependency-scan:
     uses: ./.github/workflows/dependence-scan.yml
     secrets: inherit
+  sonar-scan:
+    uses: ./.github/workflows/sonar-scan.yml
+    secrets: inherit
